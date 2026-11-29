@@ -102,7 +102,7 @@ Hebrew version, `SKILL_HE.md`.
 
 ## What gets installed
 
-- APT source `/etc/apt/sources.list.d/hebrish.sources` for `https://cdn.hebrish.app/apt`
+- APT source `/etc/apt/sources.list.d/hebrish.sources` for `https://ppa.hebrish.app`
   (suite `stable`, component `main`, amd64), signed by the key
   `4745 D635 77C8 1400 DBB7  43DF DBD1 F5A2 2CA1 B27B` ("Hebrish APT Repository
   <info@hebrish.app>"), installed as `/etc/apt/keyrings/hebrish-archive-keyring.gpg`.

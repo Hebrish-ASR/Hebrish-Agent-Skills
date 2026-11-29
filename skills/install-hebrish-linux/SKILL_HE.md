@@ -42,7 +42,7 @@ id -nG | tr ' ' '\n' | grep -qx input && echo "in input group" || echo "NOT in i
 
 ## 2. הוספת המאגר והתקנה
 
-מאגר: `https://cdn.hebrish.app/apt`, סוויטה `stable`, רכיב `main`, ארכיטקטורה `amd64`.
+מאגר: `https://ppa.hebrish.app`, סוויטה `stable`, רכיב `main`, ארכיטקטורה `amd64`.
 מפתח חתימה: ‏"Hebrish APT Repository <info@hebrish.app>", ‏RSA 4096, טביעת אצבע
 `4745 D635 77C8 1400 DBB7  43DF DBD1 F5A2 2CA1 B27B`.
 
@@ -51,7 +51,7 @@ id -nG | tr ' ' '\n' | grep -qx input && echo "in input group" || echo "NOT in i
 ```bash
 # 2a. Download the signing keyring
 sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://cdn.hebrish.app/apt/hebrish-archive-keyring.gpg | sudo tee /etc/apt/keyrings/hebrish-archive-keyring.gpg >/dev/null
+curl -fsSL https://ppa.hebrish.app/hebrish-archive-keyring.gpg | sudo tee /etc/apt/keyrings/hebrish-archive-keyring.gpg >/dev/null
 
 # 2b. Verify the fingerprint (no sudo)
 gpg --show-keys /etc/apt/keyrings/hebrish-archive-keyring.gpg
@@ -61,14 +61,14 @@ gpg --show-keys /etc/apt/keyrings/hebrish-archive-keyring.gpg
 ‏`Hebrish APT Repository <info@hebrish.app>`. אם לא, **יש לעצור**, למחוק את הקובץ
 (`sudo rm /etc/apt/keyrings/hebrish-archive-keyring.gpg`) ולדווח על כך בכתובת
 https://github.com/Hebrish-ASR/Hebrish-App/issues. (עותק בפורמט armored של אותו מפתח נמצא בכתובת
-https://cdn.hebrish.app/apt/hebrish-archive-keyring.asc.)
+https://ppa.hebrish.app/hebrish-archive-keyring.asc.)
 
 ```bash
 # 2c. Add the source. Keep this content byte-for-byte as written: the package ships the
 #     same file as a conffile, and an identical file is adopted silently on install.
 sudo tee /etc/apt/sources.list.d/hebrish.sources >/dev/null <<'EOF'
 Types: deb
-URIs: https://cdn.hebrish.app/apt
+URIs: https://ppa.hebrish.app
 Suites: stable
 Components: main
 Architectures: amd64
@@ -84,7 +84,7 @@ sudo apt-get update && sudo apt-get install -y hebrish
 יש להריץ את 2b אחריו:
 
 ```bash
-curl -fsSL https://cdn.hebrish.app/apt/setup.sh | sudo sh
+curl -fsSL https://ppa.hebrish.app/setup.sh | sudo sh
 ```
 
 **חלופה: קובץ ה-‎.deb.** התקנת החבילה שהורדה מ-https://hebrish.app/get/ubuntu
@@ -94,7 +94,7 @@ curl -fsSL https://cdn.hebrish.app/apt/setup.sh | sudo sh
 ## 3. אימות
 
 ```bash
-apt-cache policy hebrish        # the Installed version, and a line with https://cdn.hebrish.app/apt stable/main amd64
+apt-cache policy hebrish        # the Installed version, and a line with https://ppa.hebrish.app stable/main amd64
 dpkg -s hebrish | grep -E '^(Status|Version):'    # Status: install ok installed
 command -v hebrish hebrish-model                  # /usr/bin/hebrish, /usr/bin/hebrish-model
 ```

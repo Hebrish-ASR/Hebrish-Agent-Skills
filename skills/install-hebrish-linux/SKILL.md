@@ -49,7 +49,7 @@ Decide:
 
 ## 2. Add the repository and install
 
-Repository: `https://cdn.hebrish.app/apt`, suite `stable`, component `main`, arch `amd64`.
+Repository: `https://ppa.hebrish.app`, suite `stable`, component `main`, arch `amd64`.
 Signing key: "Hebrish APT Repository <info@hebrish.app>", RSA 4096, fingerprint
 `4745 D635 77C8 1400 DBB7  43DF DBD1 F5A2 2CA1 B27B`.
 
@@ -58,7 +58,7 @@ Show the user these steps, then run them one block at a time (each `sudo` needs 
 ```bash
 # 2a. Download the signing keyring
 sudo install -d -m 0755 /etc/apt/keyrings
-curl -fsSL https://cdn.hebrish.app/apt/hebrish-archive-keyring.gpg | sudo tee /etc/apt/keyrings/hebrish-archive-keyring.gpg >/dev/null
+curl -fsSL https://ppa.hebrish.app/hebrish-archive-keyring.gpg | sudo tee /etc/apt/keyrings/hebrish-archive-keyring.gpg >/dev/null
 
 # 2b. Verify the fingerprint (no sudo)
 gpg --show-keys /etc/apt/keyrings/hebrish-archive-keyring.gpg
@@ -68,14 +68,14 @@ The output must show `4745D63577C81400DBB743DFDBD1F5A22CA1B27B` and the uid
 `Hebrish APT Repository <info@hebrish.app>`. If it does not, **stop**, delete the file
 (`sudo rm /etc/apt/keyrings/hebrish-archive-keyring.gpg`) and report it at
 https://github.com/Hebrish-ASR/Hebrish-App/issues. (An armored copy of the same key is at
-https://cdn.hebrish.app/apt/hebrish-archive-keyring.asc.)
+https://ppa.hebrish.app/hebrish-archive-keyring.asc.)
 
 ```bash
 # 2c. Add the source. Keep this content byte-for-byte as written: the package ships the
 #     same file as a conffile, and an identical file is adopted silently on install.
 sudo tee /etc/apt/sources.list.d/hebrish.sources >/dev/null <<'EOF'
 Types: deb
-URIs: https://cdn.hebrish.app/apt
+URIs: https://ppa.hebrish.app
 Suites: stable
 Components: main
 Architectures: amd64
@@ -91,7 +91,7 @@ sources file, `apt-get update`, `apt-get install hebrish`). It does not show the
 run 2b afterwards:
 
 ```bash
-curl -fsSL https://cdn.hebrish.app/apt/setup.sh | sudo sh
+curl -fsSL https://ppa.hebrish.app/setup.sh | sudo sh
 ```
 
 **Alternative: the .deb.** Installing the package downloaded from https://hebrish.app/get/ubuntu
@@ -101,7 +101,7 @@ desktop 0.6.2 on: the package itself installs the keyring and the sources file a
 ## 3. Verify
 
 ```bash
-apt-cache policy hebrish        # the Installed version, and a line with https://cdn.hebrish.app/apt stable/main amd64
+apt-cache policy hebrish        # the Installed version, and a line with https://ppa.hebrish.app (older installs: https://cdn.hebrish.app/apt) stable/main amd64
 dpkg -s hebrish | grep -E '^(Status|Version):'    # Status: install ok installed
 command -v hebrish hebrish-model                  # /usr/bin/hebrish, /usr/bin/hebrish-model
 ```
