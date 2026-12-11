@@ -1,0 +1,41 @@
+{
+  "author": "danielrosehill",
+  "version": "1.0.0",
+  "category": "localization",
+  "tags": {
+    "he": [
+      "תמלול",
+      "זיהוי-דיבור",
+      "עברית-באנגלית",
+      "שרת",
+      "הקלטות",
+      "API"
+    ],
+    "en": [
+      "transcription",
+      "speech-recognition",
+      "code-switching",
+      "server",
+      "recordings",
+      "api"
+    ]
+  },
+  "display_name": {
+    "he": "תמלול עם Hebrish Server",
+    "en": "Transcribe with a Hebrish Server"
+  },
+  "display_description": {
+    "he": "מתמלל קובצי שמע (הודעות קוליות, הקלטות, פגישות, פודקאסטים; mp3, wav, m4a, ogg, flac וכל מה ש-ffmpeg קורא) על Hebrish Server (github.com/Hebrish-ASR/Server), שרת תמלול של Hebrish לאירוח עצמי ב-VPS, בשרת ביתי או במחשב אחר: נקודת קצה תואמת OpenAI לקבצים קצרים, ו-API של משימות לקבצים ארוכים. אנגלית שבה מילים בעברית נכתבות נכון בתעתיק לטיני (makolet, arnona), עם פסקאות לפי זמן לבחירה. השתמשו כשהמשתמש מבקש לתמלל שמע עם שרת ה-Hebrish שלו, במחשב מרוחק ולא במחשב הזה, או הקלטה ארוכה מדי לאפליקציית שולחן העבודה. אל תשתמשו לתמלול דרך אפליקציית שולחן העבודה במחשב הזה (השתמשו ב-transcribe-with-hebrish), להתקנה או הפעלה של השרת, או לשמע שכולו בעברית.",
+    "en": "Transcribes audio files (voice notes, recordings, meetings, podcasts; mp3, wav, m4a, ogg, flac and anything ffmpeg reads) on a Hebrish Server (github.com/Hebrish-ASR/Server), a self-hosted Hebrish transcription server on a VPS, home server or another machine: an OpenAI-compatible endpoint for short files and a jobs API for long ones. English with Hebrew words written correctly in romanized form (makolet, arnona), with optional time-based paragraphs. Use when a user asks to transcribe audio with their Hebrish server, on a remote machine rather than this computer, or a recording too long for the desktop app. Do NOT use for transcribing through the Hebrish desktop app on this computer (use transcribe-with-hebrish), for installing or running the server, or for audio that is entirely in Hebrew."
+  },
+  "supported_agents": [
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "opencode",
+    "cursor",
+    "github-copilot",
+    "windsurf",
+    "antigravity"
+  ]
+}

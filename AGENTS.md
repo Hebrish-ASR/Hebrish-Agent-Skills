@@ -42,6 +42,11 @@ support:
 - For `transcribe-with-hebrish`: `desktop/hebrish/local_api.py` (endpoints, port, guards) and
   `desktop/docs/maintaining.md`, "Local API". Its port (8723), endpoint paths and
   `response_format` values must match that file.
+- For `transcribe-with-hebrish-server`: Hebrish-ASR/Server `README.md` ("What it does", compose variables),
+  `hebrish_server/app.py` (routes, `/api/jobs` form fields `file`, `paragraphs` `none`/`time`, `cleanup`) and
+  `hebrish_server/jobs.py` (statuses `queued`, `running`, `cleaning`, `done`, `error`; jobs live in memory). Every command
+  in the skill was run as written against a live server behind Cloudflare on 2026-12-11 (health, sync, 401 without the
+  key, a job with time paragraphs, the OpenAI SDK); a 14-minute file through the sync endpoint got HTTP 524 there.
 - For `update-hebrish`, `read-hebrish-history` and `fix-hebrish-mistranscriptions`: the same file's
   `ROUTES` and `desktop/hebrish/ui/api_control.py` (reply fields), `shared/personal-dictionary.md`
   (matching rules) and `desktop/docs/maintaining.md`, "Local API". They need desktop 1.018 or later
